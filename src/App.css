@@ -1,0 +1,136 @@
+:root {
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.page > * {
+  width: min(980px, 100%);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 3.6vw, 2rem);
+}
+
+.help {
+  margin: 0 0 14px;
+  color: #334155;
+}
+
+.hud {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.badge.danger {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.badge.clear {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.game-world {
+  position: relative;
+  height: 360px;
+  border: 3px solid #0f172a;
+  border-radius: 14px;
+  background: linear-gradient(#bfdbfe 0%, #e0f2fe 60%, #f0f9ff 100%);
+  overflow: hidden;
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: repeating-linear-gradient(
+    45deg,
+    #22c55e,
+    #22c55e 10px,
+    #16a34a 10px,
+    #16a34a 20px
+  );
+}
+
+.player {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  font-size: 2rem;
+  z-index: 5;
+  transition: transform 0.016s linear;
+  user-select: none;
+}
+
+.obstacle {
+  position: absolute;
+  bottom: 54px;
+  background: #7c2d12;
+  border: 2px solid #431407;
+}
+
+.coin {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b);
+  border: 2px solid #92400e;
+}
+
+.goal {
+  position: absolute;
+  right: 20px;
+  bottom: 60px;
+  font-size: 2rem;
+}
+
+.restart-btn {
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.restart-btn:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 720px) {
+  .game-world {
+    height: 300px;
+  }
+}
